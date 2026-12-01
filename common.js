@@ -24,7 +24,7 @@ function clean(html){
  return t.innerHTML;
 }
 function wl(h){return h.replace(/\[\[([^\]<]+)\]\]/g,(m,t)=>'<a href="#" data-wl="'+t.replace(/"/g,'&quot;')+'">'+t+'</a>')}
-const CSS=`:root{--bg:#0b0f18;--fg:#e6e8f0;--mut:#8a90a6;--line:#262c40;--side:#0f1420;--acc:#7b83f0;color-scheme:dark}
+const CSS=`:root{--bg:#0b0f1a;--fg:#e6e8f0;--mut:#8a90a6;--line:#262c40;--side:#101522;--acc:#7b83f0;color-scheme:dark}
 ::selection{background:#4a52c8}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px system-ui,sans-serif}
 #app{display:flex;min-height:100vh;flex-wrap:wrap}
@@ -44,4 +44,4 @@ button{cursor:pointer}#q{width:100%;box-sizing:border-box;margin:6px 0}
 #home{max-width:640px;margin:3vh auto;text-align:center}#home img{width:min(420px,80%);height:auto}#home p{font-size:18px;line-height:1.7}`;
 document.head.insertAdjacentHTML('beforeend','<style>'+CSS+'</style>');
 
-function homeHTML(text){return '<div id="home"><img src="logo.jpg" alt="Pyrepedia"><p>'+esc(text).replace(/\n/g,'<br>')+'</p></div>'}
+function homeHTML(text){return '<div id="home"><img src="logo.png" alt="Pyrepedia"><p>'+esc(text).replace(/\n/g,'<br>')+'</p></div>'}
