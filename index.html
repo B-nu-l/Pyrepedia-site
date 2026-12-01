@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pyrepedia</title>
+<link rel="icon" href="logo.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond&family=Lora&family=Inconsolata&family=Playfair+Display&family=Caveat&display=swap">
 <link rel="stylesheet" href="fonts.css">
 <script src="common.js"></script></head><body>
-<div id="app"><aside><b>Pyrepedia</b><input id="q" placeholder="Search…"><div id="tree">Loading…</div></aside><main id="pane"></main></div>
+<div id="app"><aside><b id="ttl">Pyrepedia</b><input id="q" placeholder="Search…"><div id="tree">Loading…</div></aside><main id="pane"></main></div>
 <script>
-let notes=[];
+let notes=[],homeText='';
 function nest(){const root={f:{},n:[]};notes.forEach(n=>{let c=root;(n.folder?n.folder.split('/'):[]).forEach(s=>c=(c.f[s]??={f:{},n:[]}));c.n.push(n)});return root}
 function branch(c){const box=document.createElement('div');box.className='nest';
  Object.keys(c.f).sort().forEach(k=>{const d=document.createElement('details');d.open=true;const s=document.createElement('summary');s.className='folder';s.textContent='📁 '+k;d.append(s,branch(c.f[k]));box.appendChild(d)});
@@ -15,7 +16,7 @@ function item(n,sn){const e=document.createElement('div');e.className='doc';e.te
  if(sn){const s=document.createElement('div');s.className='snip';s.textContent=sn;e.appendChild(s)}return e}
 function tree(){const t=$('#tree');t.innerHTML='';t.appendChild(branch(nest()));if(!notes.length)t.textContent='No notes yet.'}
 function show(){const n=notes.find(x=>x.path===decodeURIComponent(location.hash.slice(1)));const p=$('#pane');
- if(!n){p.innerHTML='<p class="tag">Pick a note.</p>';return}
+ if(!n){p.innerHTML=homeHTML(homeText);return}
  p.innerHTML=`<h1>${esc(n.title)}</h1><div class="tag">${esc(n.folder)}</div><div id="view">${wl(clean(n.html))}</div>`;
  p.querySelectorAll('[data-wl]').forEach(a=>a.onclick=e=>{e.preventDefault();const t=notes.find(x=>x.title.toLowerCase()===a.dataset.wl.toLowerCase());if(t)location.hash=encodeURIComponent(t.path)})}
 $('#q').oninput=e=>{const q=e.target.value.trim().toLowerCase();if(!q){tree();return}
@@ -23,5 +24,6 @@ $('#q').oninput=e=>{const q=e.target.value.trim().toLowerCase();if(!q){tree();re
  if(!r.length)t.textContent='No results.';
  r.forEach(n=>{const i=n.text.toLowerCase().indexOf(q);t.appendChild(item(n,i>=0?'…'+n.text.slice(Math.max(0,i-30),i+70)+'…':''))})};
 addEventListener('hashchange',show);
-fetch('data.json').then(r=>r.json()).then(d=>{notes=d;tree();show()}).catch(()=>$('#tree').textContent='Could not load notes. Open this through a web address, not as a local file.');
+$('#ttl').onclick=()=>{location.hash='';show()};
+fetch('home.json').then(r=>r.json()).then(h=>homeText=h.text).catch(()=>{}).then(()=>fetch('data.json')).then(r=>r.json()).then(d=>{notes=d;tree();show()}).catch(()=>$('#tree').textContent='Could not load notes. Open this through a web address, not as a local file.');
 </script></body></html>
