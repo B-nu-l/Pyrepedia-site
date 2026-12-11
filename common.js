@@ -51,7 +51,7 @@ button{cursor:pointer}#q{width:100%;box-sizing:border-box;margin:6px 0}
 #home{max-width:640px;margin:3vh auto;text-align:center}#home img{width:min(420px,80%);height:auto}#home p{font-size:18px;line-height:1.7}`;
 if(!window.NO_BASE_CSS)document.head.insertAdjacentHTML('beforeend','<style>'+CSS+'</style>');
 
-function homeHTML(text){return '<div id="home"><img src="wordmark-dark.png?v=1796985160813" alt="Pyrepedia"><p>'+esc(text).replace(/\n/g,'<br>')+'</p></div>'}
+function homeHTML(text){return '<div id="home"><img src="wordmark-dark.png?v=1796985435702" alt="Pyrepedia"><p>'+esc(text).replace(/\n/g,'<br>')+'</p></div>'}
 
 // ---- links between pages, with hover preview card ----
 let cardTimer,cardTok=0;

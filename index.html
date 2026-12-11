@@ -2,13 +2,13 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pyrepedia</title>
-<link rel="icon" href="icon.png?v=1796985160813">
+<link rel="icon" href="icon.png?v=1796985435702">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;var f=localStorage.getItem('fs');if(f)document.documentElement.style.setProperty('--fs',f+'px')}catch(e){}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kadwa:wght@400;700&display=swap">
-<link rel="stylesheet" href="fonts.css?v=1796985160813">
+<link rel="stylesheet" href="fonts.css?v=1796985435702">
 <style>
 /* ---- design tokens: change fonts and colours here ---- */
-@font-face{font-family:'Gloucester';src:url('heading-font.otf?v=1796985160813') format('opentype');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Gloucester';src:url('heading-font.otf?v=1796985435702') format('opentype');font-weight:700;font-style:normal;font-display:swap}
 :root{--bg:#fff;--fg:#111;--hd:#e5e5ea;--acc:#004f9f;--blue:#61a8dc;--rule:#111;--mut:#6b6f7a;--ph:#d9d9d9;
  --fh:'Gloucester','Playfair Display',Georgia,serif;--fb:'Kadwa',Georgia,serif;--fs:16px;--bar:52px}
 :root[data-theme=dark]{--bg:#0b0f1a;--fg:#e6e8f0;--hd:#131a2b;--acc:#7fb2ee;--blue:#1c4f86;--rule:#e6e8f0;--mut:#98a0b5;--ph:#262c40;color-scheme:dark}
@@ -96,7 +96,7 @@ body.rail #dim{opacity:1;pointer-events:auto}body.rail #rail{transform:none}
 @media (min-width:900px){.in{max-width:820px}#car{--cw:360px}}
 </style>
 <script>window.NO_BASE_CSS=1</script>
-<script src="common.js?v=1796985160813"></script></head><body>
+<script src="common.js?v=1796985435702"></script></head><body>
 <header id="bar"></header>
 <main id="v"><div class="in" style="padding-top:2rem">Loading…</div></main>
 <div id="dim"></div><nav id="rail" aria-label="Menu"></nav>
@@ -131,14 +131,14 @@ function setBar(mode){const b=$('#bar');b.classList.remove('sc');if(io){io.disco
  const menu=`<button id="bm" aria-label="Menu">${ic.menu}</button>`,bk=`<button id="bb" aria-label="Back">${ic.back}</button>`;
  b.innerHTML=mode==='home'?`<a id="pm" href="#" aria-label="Home"></a><span class="fl"></span>${menu}`:mode==='note'?`<a id="pm" class="show" href="#" aria-label="Home"></a><span class="fl"></span>${menu}`:mode==='search'?`${bk}<input id="si" placeholder="Search on Pyrepedia" autocomplete="off" aria-label="Search">`:`${bk}<span class="fl"></span>${menu}`;
  if($('#bb'))$('#bb').onclick=back;if($('#bm'))$('#bm').onclick=openRail;
- if(mode==='home'||mode==='note')imgChain($('#pm'),['icon.png?v=1796985160813'],'<span class="pf">P</span>')}
+ if(mode==='home'||mode==='note')imgChain($('#pm'),['icon.png?v=1796985435702'],'<span class="pf">P</span>')}
 // ---- data helpers ----
 function nest(){const r={f:{},n:[]};notes.forEach(n=>{let c=r;(n.folder?n.folder.split('/'):[]).forEach(s=>c=(c.f[s]??={f:{},n:[]}));c.n.push(n)});return r}
 // ---- views ----
 function viewHome(){setBar('home');document.title='Pyrepedia';
  const sec=(home.sections||[]).map(s=>`<section class="blk ${s.style==='blue'?'blue':'plain'}"><div class="in"><h2>${esc(s.title)}</h2><hr><p>${fmt(s.text)}</p><hr><button class="more" data-f="${esc(s.folder||'')}">DISCOVER MORE</button></div></section>`).join('');
  $('#v').innerHTML=`<section id="hero"><div id="wm"></div><div class="in" style="width:100%"><hr><p id="wt">${esc(home.welcome)}</p><hr></div><button id="chev" aria-label="Scroll down">${ic.chev}</button></section><section id="latest"><h2>Latest entries</h2><div id="car"></div><div id="dots"></div></section>${sec}`;
- $('#wm').innerHTML='<img class="wl" src="wordmark-light.png?v=1796985160813" alt="Pyrepedia"><img class="wd" src="wordmark-dark.png?v=1796985160813" alt="">';
+ $('#wm').innerHTML='<img class="wl" src="wordmark-light.png?v=1796985435702" alt="Pyrepedia"><img class="wd" src="wordmark-dark.png?v=1796985435702" alt="">';
  $('#wm .wl').onerror=()=>{$('#wm').innerHTML='<div class="wmf"><span>PYRE</span><span>PEDIA</span></div>'};
  $('#chev').onclick=()=>$('#latest').scrollIntoView({behavior:'smooth'});
  document.querySelectorAll('.more').forEach(b=>b.onclick=()=>{location.hash='folders/'+encodeURIComponent(b.dataset.f)});
@@ -189,7 +189,7 @@ function route(){hideCard();closeRail();const h=location.hash.slice(1);
  scrollTo(0,0);requestAnimationFrame(()=>scrollTo(0,0))}
 addEventListener('hashchange',()=>{nav++;route()});
 renderRail();setBar('home');
-Promise.all([fetch('home.json?v=1796985160813').then(r=>r.json()).catch(()=>null),fetch('data.json?v=1796985160813').then(r=>r.json())])
+Promise.all([fetch('home.json?v=1796985435702').then(r=>r.json()).catch(()=>null),fetch('data.json?v=1796985435702').then(r=>r.json())])
  .then(([h,d])=>{if(h)home=Object.assign(home,h);notes=d;renderRail();route()})
  .catch(()=>{$('#v').innerHTML='<div class="in" style="padding-top:2rem">Could not load the notes. Open this through a web address, not as a local file.</div>'});
 </script></body></html>
